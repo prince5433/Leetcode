@@ -2,6 +2,8 @@
 class Solution {
 public:
 
+//had to revisit intersting problem it is
+
     // KAHN'S ALGORITHM: Topological Sorting using BFS.
     //
     // adj = Directed graph
