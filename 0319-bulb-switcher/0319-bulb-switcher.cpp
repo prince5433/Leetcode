@@ -1,25 +1,37 @@
+
 class Solution {
 public:
     int bulbSwitch(int n) {
 
-        // Initially saare bulbs OFF hain.
+        // Har bulb number 'i' unhi rounds mein toggle hota hai
+        // jo 'i' ke factors (divisors) hain.
+        //
+        // Example: Bulb 6 ke factors = 1, 2, 3, 6
+        // Isliye bulb 6 total 4 times toggle hoga.
+        //
+        // Even number of toggles -> OFF
+        // Odd number of toggles  -> ON
+        //
+        // Ab factors generally pairs mein aate hain:
+        // Example: 12 -> (1,12), (2,6), (3,4)
+        // Isliye 12 ke total factors even hain -> bulb OFF.
+        //
+        // BUT perfect squares mein ek factor khud ke saath
+        // pair hota hai.
+        // Example: 16 -> (1,16), (2,8), (4,4)
+        // Yahan 4 ka partner 4 khud hai.
+        // Isliye factors odd hain -> bulb ON.
+        //
+        // Hence, sirf perfect-square positions wale bulbs ON rahenge:
+        // 1, 4, 9, 16, 25, 36...
+        //
+        // sqrt(n) batata hai ki n tak kitne perfect squares hain.
+        // Example: n = 30 -> sqrt(30) = 5.47
+        // Integer part = 5 -> 1, 4, 9, 16, 25.
+        //
+        // TC: O(1) -> No loops or simulations.
+        // SC: O(1) -> No extra data structures.
 
-        // Har bulb ko uske divisors ke according toggle kiya jata hai.
-        // Example: Bulb 6 ko rounds 1, 2, 3 aur 6 mein toggle kiya jayega.
-
-        // Normally divisors pairs mein aate hain:
-        // 6 ke pairs = (1,6), (2,3)
-        // Total 4 divisors, yani 4 toggles.
-        // Even number of toggles ke baad bulb OFF rahega.
-
-        // Lekin perfect square ke divisors mein ek divisor repeat hota hai.
-        // Example: 9 ke divisors = 1, 3, 9
-        // Yahan 3 ka pair (3,3) banega.
-        // Isliye total divisors odd honge aur bulb ON rahega.
-
-        // Hence, sirf perfect square numbered bulbs ON rahenge.
-
-        // 1 se n tak perfect squares ki count = floor(sqrt(n)).
         return sqrt(n);
     }
 };
