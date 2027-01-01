@@ -4,25 +4,33 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        int lo = 1, hi = n;          // search space: versions 1 to n
+        int lo = 1, hi = n;
+        int ans = n; // Potential first bad version store karenge.
 
         while (lo <= hi) {
-            // mid calculate kiya to avoid integer overflow
+
+            // Mid calculate kiya to avoid integer overflow.
             int mid = lo + (hi - lo) / 2;
 
-            // agar mid bad version hai
             if (isBadVersion(mid)) {
-                // first bad left side me bhi ho sakta hai
+
+                // Mid bad hai, toh ye potential answer ho sakta hai.
+                ans = mid;
+
+                // First bad version mid ke left mein bhi ho sakta hai.
                 hi = mid - 1;
-            } 
-            // agar mid good version hai
+            }
             else {
-                // first bad right side me hoga
+
+                // Mid good hai, toh first bad version right side mein hoga.
                 lo = mid + 1;
             }
         }
 
-        // loop ke end par lo hi first bad version ko point karta hai
-        return lo;
+        // Sabse pehla bad version return karenge.
+        return ans;
     }
 };
+
+// TC: O(log N)
+// SC: O(1)
